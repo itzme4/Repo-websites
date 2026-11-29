@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teddy Bear Extension</title>
+<meta name="description" content="A glassy 3D teddy bear that lives on your AI chat pages and reacts while Claude, ChatGPT or Gemini think, answer, search or create images.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v6.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('teddy-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<!-- ============ liquid glass background ============ -->
+<div class="liquid" aria-hidden="true">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
+  <svg class="goo-ring" viewBox="0 0 600 600"><defs><radialGradient id="lg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="var(--lq-a)"/><stop offset="1" stop-color="var(--lq-b)"/></radialGradient></defs><circle cx="300" cy="300" r="260" fill="url(#lg)"/></svg>
+  <span class="grain"></span>
+</div>
+
+<!-- ============ navigation ============ -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<header class="nav-wrap">
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="brand" href="#home" aria-label="Teddy Bear Extension - home">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="14" cy="14" r="10" fill="#f3dcaa" stroke="#b98448" stroke-width="3"/>
+        <circle cx="50" cy="14" r="10" fill="#f3dcaa" stroke="#b98448" stroke-width="3"/>
+        <circle cx="14" cy="14" r="4" fill="#d2a56b"/><circle cx="50" cy="14" r="4" fill="#d2a56b"/>
+        <ellipse cx="32" cy="35" rx="26" ry="24" fill="#f3dcaa" stroke="#b98448" stroke-width="3"/>
+        <ellipse cx="32" cy="39" rx="18" ry="13" fill="#141210"/>
+        <path d="M21 36.5a4 4 0 0 1 8 0M35 36.5a4 4 0 0 1 8 0" fill="none" stroke="#f6e3b8" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M28 44c2.4 2.2 5.6 2.2 8 0" fill="none" stroke="#f6e3b8" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-t">Teddy Bear</span>
+    </a>
+
+    <ul class="links" role="list">
+      <li><a href="#home" class="active" data-spy="home">Home</a></li>
+      <li class="li-feat"><a href="#features" data-spy="features">Features</a></li>
+      <li class="li-states"><a href="#states" data-spy="states">States</a></li>
+      <li><a href="#code" data-spy="code">Code</a></li>
+      <li><a href="#links" data-spy="links">Links</a></li>
+    </ul>
+
+    <div class="tools">
+      <button class="bubble theme-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
+      </button>
+      <a class="bubble" href="https://github.com/itzme4" target="_blank" rel="noopener" aria-label="GitHub: itzme4" data-tip="itzme4">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z" fill="currentColor"/></svg>
+      </a>
+      <a class="bubble" href="https://www.instagram.com/_itzme_4/" target="_blank" rel="noopener" aria-label="Instagram: _itzme_4" data-tip="_itzme_4">
+        <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" fill="currentColor"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow rv"><span class="dot"></span> Browser extension &middot; v0.1</p>
+    <h1 class="rv" style="--d:.08s"><span class="h-line">Teddy Bear</span> <span class="h-line accent">Extension</span></h1>
+    <p class="lead rv" style="--d:.16s">A glassy 3D teddy bear that lives on your AI chat pages. It types, reads, searches and naps with you &mdash; and reacts live while <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> think, answer, search or create images.</p>
+    <ul class="pills rv" style="--d:.24s" role="list">
+      <li>Chrome &middot; Edge &middot; Brave</li>
+      <li>Offline &middot; no data collected</li>
+      <li>Only the &ldquo;storage&rdquo; permission</li>
+    </ul>
+    <div class="cta rv" style="--d:.32s">
+      <a class="btn primary" href="#code">Get the code</a>
+      <button class="btn ghost" type="button" data-open-setup>How to install</button>
+    </div>
+  </div>
+
+  <div class="hero-visual" id="heroVisual">
+    <!-- floating glass screens -->
+    <div class="fs fs-chat" style="--dx:-14;--dy:-10">
+      <div class="float" style="--t:7s;--o:0s">
+        <div class="screen">
+          <div class="s-bar"><i></i><i></i><i></i><span>AI chat</span></div>
+          <p class="msg you">draw me a sunset</p>
+          <p class="msg ai" id="chatAi">Creating image<span class="dots"><b>.</b><b>.</b><b>.</b></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fs fs-status" style="--dx:16;--dy:-8">
+      <div class="float" style="--t:5.5s;--o:-1.2s">
+        <div class="screen mini"><span class="live"></span><span id="liveLabel">waiting</span></div>
+      </div>
+    </div>
+    <div class="fs fs-works" style="--dx:12;--dy:12">
+      <div class="float" style="--t:8s;--o:-3s">
+        <div class="screen">
+          <div class="s-title">Works on</div>
+          <ul class="site-list" role="list"><li>claude.ai</li><li>chatgpt.com</li><li>gemini.google.com</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- the full model demo (three.js) -->
+    <div class="stage" id="bear-stage"><p class="nogl">3D preview needs WebGL. Please enable hardware acceleration in your browser.</p></div>
+
+    <div class="chips rv" id="chips" role="group" aria-label="Try the bear's states">
+      <span class="chips-l">Try it:</span>
+      <button type="button" data-scene="think">Think</button>
+      <button type="button" data-scene="search">Search</button>
+      <button type="button" data-scene="imagine">Create image</button>
+      <button type="button" data-scene="answer">Answer</button>
+      <button type="button" data-scene="type">Type</button>
+      <button type="button" data-scene="analyze">Analyze</button>
+      <button type="button" data-scene="sleep">Sleep</button>
+      <button type="button" data-scene="limit">Limit over</button>
+      <button type="button" data-scene="feed">Feed</button>
+      <button type="button" data-scene="fall">Fall</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ MARQUEE + STATS ============ -->
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>claude.ai</span><span>chatgpt.com</span><span>gemini.google.com</span><span>Offline</span><span>No data collected</span><span>Only &ldquo;storage&rdquo; permission</span><span>10 bear states</span>
+  <span>claude.ai</span><span>chatgpt.com</span><span>gemini.google.com</span><span>Offline</span><span>No data collected</span><span>Only &ldquo;storage&rdquo; permission</span><span>10 bear states</span>
+</div></div>
+<section class="stats" aria-label="At a glance">
+  <div class="stat rv"><b data-count="10">0</b><small>bear states</small></div>
+  <div class="stat rv" style="--d:.06s"><b data-count="3">0</b><small>AI chat sites</small></div>
+  <div class="stat rv" style="--d:.12s"><b data-count="1">0</b><small>permission needed</small></div>
+  <div class="stat rv" style="--d:.18s"><b data-count="0">0</b><small>bytes collected</small></div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="sec" id="features">
+  <div class="sec-head rv">
+    <p class="eyebrow"><span class="dot"></span> What it does</p>
+    <h2>One tiny bear, a lot of personality</h2>
+  </div>
+  <div class="grid">
+    <article class="card rv"><span class="num">01</span><h3>Reacts to your AI chat</h3><p>Detects when Claude, ChatGPT or Gemini are busy and shows thinking, searching, answering or typing &mdash; then celebrates when the reply is done.</p></article>
+    <article class="card rv" style="--d:.06s"><span class="num">02</span><h3>Image-creation magic</h3><p>While an image is being made the bear waves a magic wand, sparkles fly to a floating glowing screen and the picture appears piece by piece.</p></article>
+    <article class="card rv" style="--d:.12s"><span class="num">03</span><h3>Feed it</h3><p>Press Feed for an apple, cookie or honey jar. It catches the food, takes four bites, crumbs fly &mdash; then hearts. It also snacks on its own.</p></article>
+    <article class="card rv" style="--d:.18s"><span class="num">04</span><h3>Naps when you are away</h3><p>After a minute without typing, replies or clicks the bear sleeps with floating Z effects. Choose 30 s, 1 min, 2 min or never.</p></article>
+    <article class="card rv" style="--d:.24s"><span class="num">05</span><h3>Double-click to fall</h3><p>Double-click the bear: it falls over and cries with tears and dizzy stars, then gets back up by itself after a few seconds.</p></article>
+    <article class="card rv" style="--d:.30s"><span class="num">06</span><h3>Yours to tweak</h3><p>Drag to move and rotate, mouse wheel to resize, minimize to a bear-head bubble, flowers on/off, random idle activities on/off.</p></article>
+  </div>
+</section>
+
+<!-- ============ STATES (3D carousel) ============ -->
+<section class="sec" id="states">
+  <div class="sec-head rv">
+    <p class="eyebrow"><span class="dot"></span> Moods</p>
+    <h2>Spin the bear&rsquo;s moods</h2>
+    <p class="sub">Drag the ring to spin it. Tap a card and the bear up top plays that mood.</p>
+  </div>
+  <div class="carousel rv" id="carousel" aria-label="Bear states, draggable 3D ring"><div class="ring" id="ring"></div></div>
+</section>
+
+<!-- ============ CODE ============ -->
+<section class="sec" id="code">
+  <div class="sec-head rv">
+    <p class="eyebrow"><span class="dot"></span> Code</p>
+    <h2>Get the extension</h2>
+    <p class="sub">Hover the cards &mdash; pick the repo, the Chrome setup steps, or the Firefox setup steps.</p>
+  </div>
+
+  <div class="container rv">
+    <a class="glass" id="cardRepo" data-text="Repo" style="--r:-15" href="#" aria-label="Open the repository">
+      <svg viewBox="0 0 512 512" height="1em" aria-hidden="true"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg>
+    </a>
+    <a class="glass" id="cardChrome" data-text="Chrome" style="--r:5" href="#" aria-label="Chrome extension setup steps">
+      <svg viewBox="0 0 512 512" height="1em" aria-hidden="true"><path d="M0 256c0-46.6 12.5-90.4 34.3-128.9L144.1 318.3c21.9 39.2 63.8 65.7 111.9 65.7 14.3 0 27.1-2.3 40.8-6.6L220.5 509.6C95.9 492.3 0 385.3 0 256zm365.1 65.6c12.3-19.2 18.9-42.5 18.9-65.6 0-38.2-16.8-72.5-43.3-96l152.7 0c12 29.6 18.6 62.1 18.6 96 0 141.4-114.6 255.1-256 256L365.1 321.6zM477.8 128L256 128c-62.9 0-113.7 44.1-125.5 102.7L54.2 98.5C101 38.5 174 0 256 0 350.8 0 433.5 51.5 477.8 128zM344 256a88 88 0 1 1 -176 0 88 88 0 1 1 176 0z"/></svg>
+    </a>
+    <a class="glass" id="cardFirefox" data-text="Firefox" style="--r:25" href="#" aria-label="Firefox setup steps">
+      <svg viewBox="0 0 512 512" height="1em" aria-hidden="true"><path d="M130.2 127.5l0 0zm351.4 45.4c-10.6-25.5-32.1-53-48.9-61.7 13.7 26.9 21.7 53.9 24.7 74 0 .1 0 .3 .1 .4-27.6-68.8-74.4-96.5-112.6-156.8-15-23.7-10.9-25.2-13.1-24.7l-.1 .1c-46.7 26-75.3 78.4-82.6 122.7-16.6 .9-32.9 5-47.9 12.1-1.4 .6-2.5 1.7-3.1 3s-.9 2.8-.6 4.3c.2 .8 .6 1.6 1.1 2.3s1.2 1.3 1.9 1.7 1.6 .7 2.4 .8 1.7 0 2.5-.3l.5-.2c15.5-7.3 32.4-11.2 49.5-11.3 62.8-.6 97.2 44 107.6 62.3-13-9.2-36.4-18.2-58.8-14.3 87.7 43.9 64.2 194.5-57.4 189.2-59.5-2.6-97.1-51-100.5-90.8 0 0 11.2-41.9 80.6-41.9 7.5 0 28.9-20.9 29.3-27-.1-2-42.5-18.9-59.1-35.2-8.8-8.7-13.1-12.9-16.8-16.1-2-1.7-4.1-3.3-6.3-4.8-5.6-19.5-5.8-40-.7-59.6-25.1 11.4-44.6 29.4-58.7 45.4l-.1 0c-9.7-12.2-9-52.6-8.4-61.1-.1-.5-7.2 3.7-8.2 4.3-8.6 6.1-16.5 12.9-23.8 20.4-16.3 16.6-44.1 50.2-55.5 101.2-4.5 20.4-6.8 44.4-6.8 52.3 0 134.7 109.2 243.9 243.9 243.9 120.6 0 223-87.2 240.4-202.6 11.6-76.7-14.7-131.1-14.7-132z" /></svg>
+    </a>
+  </div>
+  <p class="note rv">Teddy Bear Extension <b>0.1</b> &middot; repo: <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a></p>
+</section>
+
+<!-- ============ LINKS ============ -->
+<section class="sec" id="links">
+  <div class="sec-head rv">
+    <p class="eyebrow"><span class="dot"></span> Links</p>
+    <h2>Find me online</h2>
+  </div>
+  <div class="social">
+    <a class="soc rv" href="https://github.com/itzme4" target="_blank" rel="noopener">
+      <span class="bubble big"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z" fill="currentColor"/></svg></span>
+      <span class="soc-t"><b>GitHub</b><small>itzme4</small></span>
+    </a>
+    <a class="soc rv" style="--d:.08s" href="https://www.instagram.com/_itzme_4/" target="_blank" rel="noopener">
+      <span class="bubble big"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" fill="currentColor"/></svg></span>
+      <span class="soc-t"><b>Instagram</b><small>_itzme_4</small></span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>&copy; <span id="yr">2026</span> itzme4 &middot; Teddy Bear Extension site v6 &middot; extension 0.1 &middot; 3D by <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> &middot; icons by <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome</a> (CC BY 4.0)</p>
+</footer>
+
+<!-- ============ Chrome setup modal ============ -->
+<div class="modal" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle" hidden>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <h3 id="setupTitle">Chrome / Edge / Brave setup</h3>
+    <ol class="steps">
+      <li><b>Download</b> the repo <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a> (Code &rarr; Download ZIP) and unzip it. Extension: Teddy Bear Extension <b>0.1</b>.</li>
+      <li>Open <button class="copy" type="button" data-copy="chrome://extensions">chrome://extensions</button> <small>(Edge: edge://extensions &middot; Brave: brave://extensions)</small> and turn on <b>Developer mode</b>.</li>
+      <li>Click <b>Load unpacked</b> and choose the unzipped <code>teddy-bear-extension</code> folder.</li>
+      <li>Open <b>claude.ai</b>, <b>chatgpt.com</b> or <b>gemini.google.com</b> &mdash; reload the tab if it was already open.</li>
+    </ol>
+    <div class="modal-actions">
+      <a class="btn primary" id="guideLink" href="#" hidden>Open full guide</a>
+      <button class="btn ghost" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
+<!-- ============ Firefox setup modal ============ -->
+<div class="modal" id="ffModal" role="dialog" aria-modal="true" aria-labelledby="ffTitle" hidden>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <h3 id="ffTitle">Firefox setup &middot; Teddy Bear Extension 0.1</h3>
+    <ol class="steps">
+      <li><b>Download</b> the repo <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a> (Code &rarr; Download ZIP) and unzip it.</li>
+      <li>Open Firefox, type <button class="copy" type="button" data-copy="about:debugging">about:debugging</button> in the address bar and click <b>This Firefox</b>.</li>
+      <li>Click <b>Load Temporary Add-on&hellip;</b> and select the <code>manifest.json</code> file inside the unzipped folder.</li>
+      <li>Open <b>claude.ai</b>, <b>chatgpt.com</b> or <b>gemini.google.com</b> &mdash; reload the tab if it was already open.</li>
+    </ol>
+    <p class="note" style="margin:6px 0 14px">Temporary add-ons are removed when Firefox restarts &mdash; load it again from about:debugging.</p>
+    <div class="modal-actions"><button class="btn ghost" type="button" data-close>Close</button></div>
+  </div>
+</div>
+<!-- tiny teddy that follows the mouse -->
+<div class="mini-teddy" id="miniTeddy" aria-hidden="true">
+  <svg viewBox="0 0 64 64">
+    <circle cx="14" cy="14" r="10" fill="#f3dcaa" stroke="#b98448" stroke-width="3"/>
+    <circle cx="50" cy="14" r="10" fill="#f3dcaa" stroke="#b98448" stroke-width="3"/>
+    <circle cx="14" cy="14" r="4" fill="#d2a56b"/><circle cx="50" cy="14" r="4" fill="#d2a56b"/>
+    <ellipse cx="32" cy="35" rx="26" ry="24" fill="#f3dcaa" stroke="#b98448" stroke-width="3"/>
+    <ellipse cx="32" cy="39" rx="18" ry="13" fill="#141210"/>
+    <g class="mt-eyes"><path d="M21 36.5a4 4 0 0 1 8 0M35 36.5a4 4 0 0 1 8 0" fill="none" stroke="#f6e3b8" stroke-width="2.6" stroke-linecap="round"/></g>
+    <path d="M28 44c2.4 2.2 5.6 2.2 8 0" fill="none" stroke="#f6e3b8" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="bear/three.min.js"></script>
+<script src="bear/bear-model.js"></script>
+<script src="bear/bear-demo.js"></script>
+<script src="js/main.js"></script>
+<script src="js/v6.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* =====================  v6  ===================== */
+/* 1) navigation warm light: WIDER glow (v4 was 110px) */
+.nav::before{background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(255,190,80,var(--spot,0)),transparent 72%),
+  conic-gradient(from var(--ang),rgba(255,255,255,.6),#ffb84d 16%,rgba(255,255,255,.6) 38%,rgba(255,255,255,.6) 58%,#ff9a3c 78%,rgba(255,255,255,.6) 94%);padding:2.5px}
+:root[data-theme="dark"] .nav::before{background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(255,196,90,var(--spot,0)),transparent 72%),
+  conic-gradient(from var(--ang),rgba(245,238,220,.3),#ffb84d 16%,rgba(245,238,220,.3) 38%,rgba(245,238,220,.3) 58%,#ff9a3c 78%,rgba(245,238,220,.3) 94%)}
+.nav{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 30px rgba(120,40,20,.14),0 0 40px 4px rgba(255,170,70,.38)}
+
+/* 2) cursor aura (warm glow that follows the mouse) */
+.aura{position:fixed;left:0;top:0;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;
+  background:radial-gradient(circle,rgba(255,179,71,.30),rgba(255,59,48,.10) 45%,transparent 70%);mix-blend-mode:multiply;transition:opacity .4s}
+:root[data-theme="dark"] .aura{mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,196,90,.22),rgba(31,200,180,.08) 45%,transparent 70%)}
+.aura.on{opacity:1}
+
+/* 4) wavy headings: letters jump when touched */
+.wv{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.4,1),color .3s}
+.wv.up{transform:translateY(-10px) rotate(-6deg) scale(1.12);color:var(--teal-d)}
+:root[data-theme="dark"] .wv.up{color:var(--amber)}
+
+/* 3D scene + 2D trail + ring */
+main,.foot{position:relative;z-index:1}
+#gl3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+#trail{position:fixed;inset:0;z-index:95;pointer-events:none}
+.sec-head{transform:skewY(var(--sk,0deg));transition:transform .25s ease-out}
+.topring{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--glass-sh);color:var(--ink);
+  opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.4,1)}
+.topring.on{opacity:1;transform:none;pointer-events:auto}
+.topring:hover{transform:scale(1.12) rotate(-6deg)}
+.topring:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.topring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.topring circle{fill:none;stroke-width:3.5;stroke-linecap:round}
+.topring .tr-b{stroke:rgba(0,0,0,.1)}.topring .tr-f{stroke:url(#trg);stroke-dasharray:138.2;stroke-dashoffset:138.2}
+.topring .arr{width:18px;height:18px;position:relative;transform:none}
+.topring .arr path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:720px){.topring{width:46px;height:46px;right:12px;bottom:12px}}
+@media (prefers-reduced-motion:reduce){#trail{display:none}.sec-head{transform:none}}
+
+html{overflow-x:clip}
