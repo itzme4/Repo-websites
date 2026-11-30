@@ -9,6 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v6.css">
+<link rel="stylesheet" href="css/chat2d.css">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('teddy-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
@@ -65,7 +66,7 @@
 <!-- ============ HOME ============ -->
 <section class="hero" id="home">
   <div class="hero-copy">
-    <p class="eyebrow rv"><span class="dot"></span> Browser extension &middot; v0.1</p>
+    <p class="eyebrow rv"><span class="dot"></span> Browser extension &middot; v0.2</p>
     <h1 class="rv" style="--d:.08s"><span class="h-line">Teddy Bear</span> <span class="h-line accent">Extension</span></h1>
     <p class="lead rv" style="--d:.16s">A glassy 3D teddy bear that lives on your AI chat pages. It types, reads, searches and naps with you &mdash; and reacts live while <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b> think, answer, search or create images.</p>
     <ul class="pills rv" style="--d:.24s" role="list">
@@ -163,6 +164,30 @@
 </section>
 
 <!-- ============ CODE ============ -->
+<!-- ============ 2D chat demo ============ -->
+<section class="sec" id="chat2d">
+  <div class="sec-head rv">
+    <p class="eyebrow"><span class="dot"></span> 2D mode &middot; extension 0.2</p>
+    <h2>Meet the 2D bear in a chat</h2>
+    <p class="sub">This is a fake chat window. Type a message and press Send, tap an action below, or play with the bear: drag it, click it, double-click it, right-click it.</p>
+  </div>
+  <div class="cw rv" id="cw" data-site="claude">
+    <div class="cw-top">
+      <span class="tl" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="cw-tabs" role="group" aria-label="Pretend chat site"><button type="button" data-site="claude" class="on">Claude</button><button type="button" data-site="chatgpt">ChatGPT</button><button type="button" data-site="gemini">Gemini</button></div>
+      <span class="cw-state" id="cwState" aria-live="polite">bear: idle</span>
+    </div>
+    <div class="cw-body" id="cwBody"><div class="msg a">Hi! I am a pretend chat. Type something, or ask me to <b>search the news</b> or <b>draw an image</b> &mdash; and watch the bear.</div></div>
+    <div class="cw-bar" id="cwBar"><input id="cwIn" type="text" placeholder="Type here&hellip; the bear takes notes" aria-label="Fake chat message" autocomplete="off"><span class="cw-cover" id="cwCover"></span><button type="button" id="cwSend">Send</button></div>
+    <div class="cw-floor" aria-hidden="true"></div>
+    <div class="cw-layer" id="cwLayer"></div>
+  </div>
+  <div class="cw-acts" id="cwActs" role="group" aria-label="Make the bear do something">
+    <button type="button" data-act="type">Take notes</button><button type="button" data-act="think">Think</button><button type="button" data-act="search">Search</button><button type="button" data-act="imagine">Create image</button><button type="button" data-act="talk">Answer</button><button type="button" data-act="cheer">Celebrate</button><button type="button" data-act="nap">Nap</button><button type="button" data-act="wave">Wave</button><button type="button" data-act="dance">Dance</button><button type="button" data-act="sneeze">Sneeze</button><button type="button" data-act="moon">Moonwalk</button><button type="button" data-act="trip">Trip &amp; cry</button><button type="button" data-act="peek">Peek</button><button type="button" data-act="boo">Boo!</button><button type="button" data-act="chase">Chase mouse</button><button type="button" data-act="erase">Erase prank</button><button type="button" data-act="feed">Feed</button><button type="button" class="auto on" id="cwAuto" aria-pressed="true">Auto-play: on</button>
+  </div>
+  <p class="cw-hint">The &ldquo;erase&rdquo; prank is only visual &mdash; in the real extension too, your text is never changed. Switch 2D / 3D with <b>Ctrl+Shift+2</b> / <b>Ctrl+Shift+3</b>.</p>
+</section>
+
 <section class="sec" id="code">
   <div class="sec-head rv">
     <p class="eyebrow"><span class="dot"></span> Code</p>
@@ -181,7 +206,7 @@
       <svg viewBox="0 0 512 512" height="1em" aria-hidden="true"><path d="M130.2 127.5l0 0zm351.4 45.4c-10.6-25.5-32.1-53-48.9-61.7 13.7 26.9 21.7 53.9 24.7 74 0 .1 0 .3 .1 .4-27.6-68.8-74.4-96.5-112.6-156.8-15-23.7-10.9-25.2-13.1-24.7l-.1 .1c-46.7 26-75.3 78.4-82.6 122.7-16.6 .9-32.9 5-47.9 12.1-1.4 .6-2.5 1.7-3.1 3s-.9 2.8-.6 4.3c.2 .8 .6 1.6 1.1 2.3s1.2 1.3 1.9 1.7 1.6 .7 2.4 .8 1.7 0 2.5-.3l.5-.2c15.5-7.3 32.4-11.2 49.5-11.3 62.8-.6 97.2 44 107.6 62.3-13-9.2-36.4-18.2-58.8-14.3 87.7 43.9 64.2 194.5-57.4 189.2-59.5-2.6-97.1-51-100.5-90.8 0 0 11.2-41.9 80.6-41.9 7.5 0 28.9-20.9 29.3-27-.1-2-42.5-18.9-59.1-35.2-8.8-8.7-13.1-12.9-16.8-16.1-2-1.7-4.1-3.3-6.3-4.8-5.6-19.5-5.8-40-.7-59.6-25.1 11.4-44.6 29.4-58.7 45.4l-.1 0c-9.7-12.2-9-52.6-8.4-61.1-.1-.5-7.2 3.7-8.2 4.3-8.6 6.1-16.5 12.9-23.8 20.4-16.3 16.6-44.1 50.2-55.5 101.2-4.5 20.4-6.8 44.4-6.8 52.3 0 134.7 109.2 243.9 243.9 243.9 120.6 0 223-87.2 240.4-202.6 11.6-76.7-14.7-131.1-14.7-132z" /></svg>
     </a>
   </div>
-  <p class="note rv">Teddy Bear Extension <b>0.1</b> &middot; repo: <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a></p>
+  <p class="note rv">Teddy Bear Extension <b>0.2</b> &middot; repo: <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a></p>
 </section>
 
 <!-- ============ LINKS ============ -->
@@ -204,7 +229,7 @@
 </main>
 
 <footer class="foot">
-  <p>&copy; <span id="yr">2026</span> itzme4 &middot; Teddy Bear Extension site v6 &middot; extension 0.1 &middot; 3D by <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> &middot; icons by <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome</a> (CC BY 4.0)</p>
+  <p>&copy; <span id="yr">2026</span> itzme4 &middot; Teddy Bear Extension site v7 &middot; extension 0.2 &middot; 3D by <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> &middot; icons by <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome</a> (CC BY 4.0)</p>
 </footer>
 
 <!-- ============ Chrome setup modal ============ -->
@@ -213,7 +238,7 @@
     <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
     <h3 id="setupTitle">Chrome / Edge / Brave setup</h3>
     <ol class="steps">
-      <li><b>Download</b> the repo <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a> (Code &rarr; Download ZIP) and unzip it. Extension: Teddy Bear Extension <b>0.1</b>.</li>
+      <li><b>Download</b> the repo <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a> (Code &rarr; Download ZIP) and unzip it. Extension: Teddy Bear Extension <b>0.2</b>.</li>
       <li>Open <button class="copy" type="button" data-copy="chrome://extensions">chrome://extensions</button> <small>(Edge: edge://extensions &middot; Brave: brave://extensions)</small> and turn on <b>Developer mode</b>.</li>
       <li>Click <b>Load unpacked</b> and choose the unzipped <code>teddy-bear-extension</code> folder.</li>
       <li>Open <b>claude.ai</b>, <b>chatgpt.com</b> or <b>gemini.google.com</b> &mdash; reload the tab if it was already open.</li>
@@ -228,7 +253,7 @@
 <div class="modal" id="ffModal" role="dialog" aria-modal="true" aria-labelledby="ffTitle" hidden>
   <div class="modal-card">
     <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
-    <h3 id="ffTitle">Firefox setup &middot; Teddy Bear Extension 0.1</h3>
+    <h3 id="ffTitle">Firefox setup &middot; Teddy Bear Extension 0.2</h3>
     <ol class="steps">
       <li><b>Download</b> the repo <a href="https://github.com/itzme4/teddy-bear-extension" target="_blank" rel="noopener">itzme4/teddy-bear-extension</a> (Code &rarr; Download ZIP) and unzip it.</li>
       <li>Open Firefox, type <button class="copy" type="button" data-copy="about:debugging">about:debugging</button> in the address bar and click <b>This Firefox</b>.</li>
@@ -260,5 +285,6 @@
 <script src="bear/bear-demo.js"></script>
 <script src="js/main.js"></script>
 <script src="js/v6.js"></script>
+<script src="js/chat2d.js"></script>
 </body>
 </html>
